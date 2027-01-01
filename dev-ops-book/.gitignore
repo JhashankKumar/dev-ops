@@ -1,0 +1,22 @@
+# PDF build products
+/dist/
+
+# Local configuration, credentials, and generated state
+.env
+.secrets/
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+*.tfplan
+backend.hcl
+
+# Tool caches and virtual environments
+.terraform/
+.venv/
+__pycache__/
+*.py[cod]
+*.retry
+.rendered.yaml
+.ingress.yaml
+.ecr-repository-urls.json
