@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "system": "TicketFlow",
+  "region": "us-east-1",
+  "vpcCidr": "10.40.0.0/16",
+  "availabilityZones": 2,
+  "subnets": [
+    {
+      "name": "public-a",
+      "tier": "public",
+      "availabilityZone": 1,
+      "cidr": "10.40.0.0/24"
+    },
+    {
+      "name": "public-b",
+      "tier": "public",
+      "availabilityZone": 2,
+      "cidr": "10.40.1.0/24"
+    },
+    {
+      "name": "application-a",
+      "tier": "application",
+      "availabilityZone": 1,
+      "cidr": "10.40.16.0/20"
+    },
+    {
+      "name": "application-b",
+      "tier": "application",
+      "availabilityZone": 2,
+      "cidr": "10.40.32.0/20"
+    },
+    {
+      "name": "data-a",
+      "tier": "data",
+      "availabilityZone": 1,
+      "cidr": "10.40.64.0/20"
+    },
+    {
+      "name": "data-b",
+      "tier": "data",
+      "availabilityZone": 2,
+      "cidr": "10.40.80.0/20"
+    }
+  ]
+}
