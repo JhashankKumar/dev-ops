@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "system": "TicketFlow",
+  "services": [
+    {
+      "name": "frontend",
+      "port": 3000,
+      "responsibility": "Browser UI and client-side application",
+      "dataOwner": null
+    },
+    {
+      "name": "gateway",
+      "port": 8080,
+      "responsibility": "Client API boundary, authentication enforcement, and request routing",
+      "dataOwner": null
+    },
+    {
+      "name": "user",
+      "port": 8081,
+      "responsibility": "User profiles and account preferences",
+      "dataOwner": "user"
+    },
+    {
+      "name": "event",
+      "port": 8082,
+      "responsibility": "Event catalog, venue, and availability",
+      "dataOwner": "event"
+    },
+    {
+      "name": "booking",
+      "port": 8083,
+      "responsibility": "Reservations, booking lifecycle, and booking events",
+      "dataOwner": "booking"
+    },
+    {
+      "name": "payment",
+      "port": 8084,
+      "responsibility": "Payment-provider integration and payment status",
+      "dataOwner": "payment"
+    },
+    {
+      "name": "notification",
+      "port": 8085,
+      "responsibility": "Asynchronous email or messaging delivery",
+      "dataOwner": "notification"
+    }
+  ],
+  "platform": {
+    "edge": ["Route 53", "Application Load Balancer"],
+    "compute": "Amazon EKS",
+    "database": "Amazon RDS for PostgreSQL",
+    "cache": "Redis",
+    "messageQueue": "RabbitMQ"
+  }
+}
