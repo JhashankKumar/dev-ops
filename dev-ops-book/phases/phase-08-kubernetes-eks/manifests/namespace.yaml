@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ticketflow-dev
+  labels:
+    app.kubernetes.io/part-of: ticketflow
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ticketflow-app
+  namespace: ticketflow-dev
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ticketflow-workloads
+  namespace: ticketflow-dev
+spec:
+  hard:
+    pods: "50"
+    requests.cpu: "3"
+    requests.memory: 6Gi
+    limits.cpu: "10"
+    limits.memory: 12Gi
