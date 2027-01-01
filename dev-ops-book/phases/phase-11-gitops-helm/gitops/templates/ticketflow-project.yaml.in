@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ticketflow
+  namespace: argocd
+spec:
+  description: TicketFlow application environments
+  sourceRepos:
+    - ${REPOSITORY_URL}
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: ticketflow-dev
+    - server: https://kubernetes.default.svc
+      namespace: ticketflow-staging
+    - server: https://kubernetes.default.svc
+      namespace: ticketflow-prod
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ResourceQuota
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: apps
+      kind: Deployment
+    - group: policy
+      kind: PodDisruptionBudget
