@@ -1,0 +1,6 @@
+---
+- name: Maintain the TicketFlow operations host baseline
+  hosts: ticketflow_lab
+  become: true
+  roles:
+    - linux_baseline
