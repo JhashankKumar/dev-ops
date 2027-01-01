@@ -1,0 +1,43 @@
+global:
+  imageTag: ""
+  imagePullPolicy: IfNotPresent
+
+replicaCount: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+services:
+  frontend:
+    port: 3000
+    image:
+      repository: ""
+  gateway:
+    port: 8080
+    image:
+      repository: ""
+  user:
+    port: 8081
+    image:
+      repository: ""
+  event:
+    port: 8082
+    image:
+      repository: ""
+  booking:
+    port: 8083
+    image:
+      repository: ""
+  payment:
+    port: 8084
+    image:
+      repository: ""
+  notification:
+    port: 8085
+    image:
+      repository: ""
