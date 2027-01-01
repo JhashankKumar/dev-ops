@@ -1,0 +1,64 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: ticketflow-selfsigned
+  namespace: ticketflow-dev
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ticketflow-internal-ca
+  namespace: ticketflow-dev
+spec:
+  isCA: true
+  commonName: TicketFlow Internal CA
+  secretName: ticketflow-internal-ca
+  duration: 8760h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: ticketflow-selfsigned
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: ticketflow-internal-ca
+  namespace: ticketflow-dev
+spec:
+  ca:
+    secretName: ticketflow-internal-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-internal
+  namespace: ticketflow-dev
+spec:
+  commonName: gateway.ticketflow-dev.svc.cluster.local
+  dnsNames:
+    - gateway
+    - gateway.ticketflow-dev
+    - gateway.ticketflow-dev.svc
+    - gateway.ticketflow-dev.svc.cluster.local
+  secretName: gateway-internal-tls
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+  issuerRef:
+    name: ticketflow-internal-ca
+    kind: Issuer
+    group: cert-manager.io
