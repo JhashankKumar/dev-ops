@@ -1,0 +1,35 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+secrets/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# JavaScript
+node_modules/
+dist/
+coverage/
+
+# Terraform and Kubernetes local state
+.terraform/
+*.tfstate
+*.tfstate.*
+.kube/
+kubeconfig
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
