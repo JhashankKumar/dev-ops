@@ -1,0 +1,33 @@
+global:
+  imageTag: "sha-0123456789abcdef0123456789abcdef01234567"
+  imagePullPolicy: IfNotPresent
+
+services:
+  frontend:
+    port: 3000
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/frontend
+  gateway:
+    port: 8080
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/gateway
+  user:
+    port: 8081
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/user
+  event:
+    port: 8082
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/event
+  booking:
+    port: 8083
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/booking
+  payment:
+    port: 8084
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/payment
+  notification:
+    port: 8085
+    image:
+      repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/ticketflow-dev/notification
