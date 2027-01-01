@@ -1,0 +1,51 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ticketflow-services
+  namespace: ticketflow-dev
+  labels:
+    monitoring: ticketflow
+spec:
+  namespaceSelector:
+    matchNames:
+      - ticketflow-dev
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: ticketflow
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ticketflow-service-alerts
+  namespace: ticketflow-dev
+  labels:
+    monitoring: ticketflow
+spec:
+  groups:
+    - name: ticketflow.availability
+      rules:
+        - alert: TicketFlowServiceDown
+          expr: up{namespace="ticketflow-dev",service=~"frontend|gateway|user|event|booking|payment|notification"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "TicketFlow service {{ $labels.service }} is not being scraped"
+            description: "Prometheus has failed to scrape this service for at least two minutes."
+        - alert: TicketFlowHighServerErrorRate
+          expr: |
+            sum by (service) (rate(ticketflow_http_requests_total{namespace="ticketflow-dev",status=~"5.."}[5m]))
+            /
+            clamp_min(sum by (service) (rate(ticketflow_http_requests_total{namespace="ticketflow-dev"}[5m])), 0.001)
+            > 0.05
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "TicketFlow service {{ $labels.service }} has elevated 5xx responses"
+            description: "More than five percent of requests returned 5xx responses for ten minutes."
