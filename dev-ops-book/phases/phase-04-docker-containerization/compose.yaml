@@ -1,0 +1,137 @@
+x-ticketflow-app: &ticketflow-app
+  image: ticketflow/service:0.1.0
+  build:
+    context: .
+    dockerfile: Dockerfile
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=16m
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+  mem_limit: 128m
+  cpus: 0.50
+  healthcheck:
+    test: ["CMD", "python3", "-I", "/app/service.pyc", "healthcheck"]
+    interval: 15s
+    timeout: 3s
+    retries: 3
+    start_period: 5s
+  networks:
+    - ticketflow
+
+services:
+  frontend:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: frontend
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  gateway:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: gateway
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  user:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: user
+      PORT: "8081"
+
+  event:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: event
+      PORT: "8082"
+
+  booking:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: booking
+      PORT: "8083"
+
+  payment:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: payment
+      PORT: "8084"
+
+  notification:
+    <<: *ticketflow-app
+    environment:
+      SERVICE_NAME: notification
+      PORT: "8085"
+
+  postgres:
+    image: postgres:17.5-alpine3.21
+    environment:
+      POSTGRES_DB: ticketflow
+      POSTGRES_USER: ticketflow
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketflow -d ticketflow"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - ticketflow
+
+  redis:
+    image: redis:7.4.3-alpine3.21
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - ticketflow
+
+  rabbitmq:
+    image: rabbitmq:4.1.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ticketflow
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Generate a local-only password in .env}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - ticketflow
+
+networks:
+  ticketflow:
+
+volumes:
+  postgres-data:
+  redis-data:
+  rabbitmq-data:
+
+secrets:
+  postgres_password:
+    file: ./.secrets/postgres_password
