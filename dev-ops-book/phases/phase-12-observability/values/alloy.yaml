@@ -1,0 +1,39 @@
+alloy:
+  configMap:
+    content: |-
+      discovery.kubernetes "pods" {
+        role = "pod"
+      }
+
+      discovery.relabel "ticketflow_dev" {
+        targets = discovery.kubernetes.pods.targets
+
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          action = "keep"
+          regex = "ticketflow-dev"
+        }
+      }
+
+      loki.source.kubernetes "ticketflow_dev" {
+        targets    = discovery.relabel.ticketflow_dev.output
+        forward_to = [loki.write.ticketflow.receiver]
+      }
+
+      loki.write "ticketflow" {
+        endpoint {
+          url = "http://loki-gateway.observability.svc.cluster.local/loki/api/v1/push"
+        }
+      }
+
+rbac:
+  create: true
+  rules:
+    - apiGroups: ["", "discovery.k8s.io", "networking.k8s.io"]
+      resources: ["endpoints", "endpointslices", "ingresses", "namespaces", "pods", "services"]
+      verbs: ["get", "list", "watch"]
+    - nonResourceURLs: ["/metrics"]
+      verbs: ["get"]
+
+controller:
+  type: daemonset
