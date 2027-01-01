@@ -1,0 +1,3 @@
+---
+ticketflow_chrony_package: chrony
+ticketflow_chrony_service: chronyd
