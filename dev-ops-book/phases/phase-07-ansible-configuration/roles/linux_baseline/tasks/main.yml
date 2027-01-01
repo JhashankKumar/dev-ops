@@ -1,0 +1,37 @@
+---
+- name: Require a supported Linux family
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family in ["Debian", "RedHat"]
+    fail_msg: "Supported OS families are Debian and RedHat."
+
+- name: Load distribution-family service names
+  ansible.builtin.include_vars:
+    file: "{{ ansible_os_family }}.yml"
+
+- name: Ensure chrony is installed
+  ansible.builtin.package:
+    name: "{{ ticketflow_chrony_package }}"
+    state: present
+
+- name: Ensure time synchronization is enabled and running
+  ansible.builtin.service:
+    name: "{{ ticketflow_chrony_service }}"
+    enabled: true
+    state: started
+
+- name: Require Amazon Linux when SSM management is requested
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Amazon"
+    fail_msg: "The SSM Agent task is supported only on Amazon Linux."
+  when: ticketflow_manage_ssm_agent | bool
+
+- name: Ensure the Amazon SSM Agent is enabled and running
+  ansible.builtin.service:
+    name: amazon-ssm-agent
+    enabled: true
+    state: started
+  when:
+    - ticketflow_manage_ssm_agent | bool
+    - ansible_distribution == "Amazon"
