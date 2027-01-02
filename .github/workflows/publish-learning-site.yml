@@ -1,0 +1,89 @@
+name: Build and publish learning site
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "100-days-aws/**"
+      - "100-days-dev-ops/**"
+      - "100-days-ml-ops/**"
+      - "eventflow-book/**"
+      - "dev-ops-book/**"
+      - "kode kloud practice/**"
+      - "ultimate-linux-guide/**"
+      - "devops-2027-roadmap/**"
+      - "skills/**"
+      - "scripts/**"
+      - "docs/**"
+      - "tests/**"
+      - "requirements-docs.txt"
+      - ".github/workflows/publish-learning-site.yml"
+  pull_request:
+    paths:
+      - "100-days-aws/**"
+      - "100-days-dev-ops/**"
+      - "100-days-ml-ops/**"
+      - "eventflow-book/**"
+      - "dev-ops-book/**"
+      - "kode kloud practice/**"
+      - "ultimate-linux-guide/**"
+      - "devops-2027-roadmap/**"
+      - "skills/**"
+      - "scripts/**"
+      - "docs/**"
+      - "tests/**"
+      - "requirements-docs.txt"
+      - ".github/workflows/publish-learning-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learning-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install documentation builder
+        run: python -m pip install -r requirements-docs.txt
+
+      - name: Test documentation builder
+        run: python -m unittest discover -s tests -v
+
+      - name: Build interactive learning site
+        run: python scripts/build_interactive_docs.py
+
+      - name: Validate generated site
+        run: python scripts/validate_interactive_docs.py
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: interactive-docs
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

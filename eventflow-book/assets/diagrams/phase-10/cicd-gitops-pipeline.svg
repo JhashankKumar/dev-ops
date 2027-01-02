@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="EventFlow GitHub Actions CI and ArgoCD GitOps Pipeline">
+  <defs>
+    <marker id="arr-g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arr-g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas and Border -->
+  <rect x="0" y="0" width="900" height="460" rx="14" fill="#fffdf7"/>
+  <rect x="8" y="8" width="884" height="444" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+
+  <!-- Top-left Pill Badge -->
+  <rect x="26" y="22" width="248" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="150" y="39" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.6">PHASE 10 • CI/CD &amp; GITOPS</text>
+
+  <!-- Title -->
+  <text x="290" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">GitHub Actions (CI) ──▶ ECR ──▶ ArgoCD GitOps (CD)</text>
+
+  <!-- Top Row: CI Pipeline -->
+  <rect x="26" y="64" width="848" height="142" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="44" y="86" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">CI Pipeline — GitHub Actions (OIDC to AWS us-east-1 • Zero Long-Lived Secrets)</text>
+
+  <rect x="44" y="100" width="126" height="86" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="107" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Git Push</text>
+  <text x="107" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">merge to main</text>
+  <text x="107" y="162" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">SHA: a1b2c3d</text>
+
+  <rect x="196" y="100" width="144" height="86" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="268" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">2. Lint &amp; Test</text>
+  <text x="268" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">web • booking-api</text>
+  <text x="268" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">ticket-worker</text>
+  <text x="268" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#15803d">helm lint + trivy</text>
+
+  <rect x="366" y="100" width="152" height="86" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="442" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">3. Build &amp; Tag</text>
+  <text x="442" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">docker buildx</text>
+  <text x="442" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#1e40af">tag: sha-a1b2c3d</text>
+  <text x="442" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#991b1b">Never :latest</text>
+
+  <rect x="544" y="100" width="144" height="86" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="616" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#854d0e">4. Amazon ECR</text>
+  <text x="616" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#713f12">eventflow/*</text>
+  <text x="616" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#713f12">OIDC AssumeRole</text>
+  <text x="616" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#854d0e">Immutable repo</text>
+
+  <rect x="714" y="100" width="142" height="86" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="785" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b21b6">5. Bump Git Tag</text>
+  <text x="785" y="145" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#4c1d95">values-dev.yaml</text>
+  <text x="785" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#4c1d95">tag -&gt; a1b2c3d</text>
+  <text x="785" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#5b21b6">Git = Source of Truth</text>
+
+  <line x1="170" y1="143" x2="196" y2="143" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr-g1)"/>
+  <line x1="340" y1="143" x2="366" y2="143" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr-g1)"/>
+  <line x1="518" y1="143" x2="544" y2="143" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr-g1)"/>
+  <line x1="688" y1="143" x2="714" y2="143" stroke="#b45309" stroke-width="2" marker-end="url(#arr-g3)"/>
+
+  <!-- Bottom Row: CD / ArgoCD Pull-based Reconciliation -->
+  <rect x="26" y="226" width="848" height="154" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="44" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#115e59">CD Reconciliation — ArgoCD App-of-Apps (Pull-Based Sync into EKS)</text>
+
+  <rect x="44" y="264" width="166" height="96" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="127" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#115e59">ArgoCD Controller</text>
+  <text x="127" y="307" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#0f766e">Watches Git repo</text>
+  <text x="127" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#475569">Root: eventflow-apps</text>
+  <text x="127" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#0f766e">Self-heal + Prune drift</text>
+
+  <rect x="242" y="264" width="162" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="323" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0369a1">eventflow-dev</text>
+  <text x="323" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#0c4a6e">Auto-Sync ON</text>
+  <text x="323" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#475569">values-dev.yaml</text>
+  <text x="323" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#0369a1">Smoke tests run</text>
+
+  <rect x="444" y="264" width="170" height="96" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="529" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#854d0e">eventflow-staging</text>
+  <text x="529" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#713f12">PR Merge Promotion</text>
+  <text x="529" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#475569">values-staging.yaml</text>
+  <text x="529" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#854d0e">Integration + load test</text>
+
+  <rect x="654" y="264" width="202" height="96" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.7"/>
+  <text x="755" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#166534">eventflow-prod</text>
+  <text x="755" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#14532d">Manual Approval Gate</text>
+  <text x="755" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#475569">values-prod.yaml</text>
+  <text x="755" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#166534">Argo Rollouts Canary</text>
+
+  <!-- Connector from Step 5 (Git) down to ArgoCD -->
+  <path d="M 785 186 L 785 214 L 127 214 L 127 264" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#arr-g1)"/>
+  <line x1="210" y1="312" x2="242" y2="312" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-g2)"/>
+  <line x1="404" y1="312" x2="444" y2="312" stroke="#b45309" stroke-width="2" marker-end="url(#arr-g3)"/>
+  <text x="424" y="303" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#92400e">PR</text>
+  <line x1="614" y1="312" x2="654" y2="312" stroke="#b45309" stroke-width="2" marker-end="url(#arr-g3)"/>
+  <text x="634" y="303" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#92400e">Gate</text>
+
+  <!-- Bottom Amber Takeaway Banner -->
+  <rect x="26" y="398" width="848" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="450" y="423" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY TAKEAWAY: CI builds immutable SHA images once and commits the tag to Git; ArgoCD pulls state into dev, staging, and prod with zero cluster creds in CI.</text>
+</svg>

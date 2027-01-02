@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="EventFlow SLO and Error Budget Burn-Rate Policy">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="460" fill="#fffdf7"/>
+  <rect x="12" y="12" width="876" height="436" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Badge -->
+  <rect x="30" y="26" width="234" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="147" y="43" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">PHASE 12 • SRE &amp; RELIABILITY</text>
+
+  <rect x="646" y="26" width="224" height="26" rx="13" fill="#dcfce7" stroke="#166534" stroke-width="1.4"/>
+  <text x="758" y="43" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#166534">SLO: 99.9% (43.8m / 30d)</text>
+
+  <text x="30" y="76" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">EventFlow SLOs &amp; Error Budget Burn Rates</text>
+  <text x="30" y="96" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Spend the 0.1% monthly error budget to ship faster — freeze feature deploys automatically if burn spikes.</text>
+
+  <!-- 30-day error budget bar -->
+  <rect x="30" y="118" width="840" height="86" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="48" y="142" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">30-DAY AVAILABILITY ERROR BUDGET (booking-api non-5xx = 99.9%)</text>
+
+  <!-- Segmented bar -->
+  <rect x="48" y="156" width="560" height="26" rx="5" fill="#16a34a"/>
+  <text x="328" y="173" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">HEALTHY BUDGET REMAINING (70% · Ship Normally)</text>
+
+  <rect x="612" y="156" width="144" height="26" rx="5" fill="#f59e0b"/>
+  <text x="684" y="173" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">WARN (20%)</text>
+
+  <rect x="760" y="156" width="92" height="26" rx="5" fill="#dc2626"/>
+  <text x="806" y="173" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">FREEZE</text>
+
+  <text x="48" y="196" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#475569">0% consumed (43.8 min left)</text>
+  <text x="612" y="196" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#92400e">70% consumed</text>
+  <text x="760" y="196" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#991b1b">100% (0m)</text>
+
+  <!-- Multi-window burn rate cards -->
+  <rect x="30" y="220" width="268" height="104" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+  <rect x="44" y="232" width="112" height="20" rx="4" fill="#b91c1c"/>
+  <text x="100" y="246" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">FAST BURN (PAGE)</text>
+  <text x="44" y="274" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#7f1d1d">14.4x burn rate</text>
+  <text x="44" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">1h &amp; 5m windows &gt; 1.44% error</text>
+  <text x="44" y="309" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#991b1b">2% of month burned in 1 hour → Page!</text>
+
+  <rect x="316" y="220" width="268" height="104" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="330" y="232" width="118" height="20" rx="4" fill="#b45309"/>
+  <text x="389" y="246" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">SLOW BURN (TICKET)</text>
+  <text x="330" y="274" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#78350f">3.0x burn rate</text>
+  <text x="330" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">3d &amp; 6h windows &gt; 0.30% error</text>
+  <text x="330" y="309" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#92400e">10% of month burned in 24h → Slack</text>
+
+  <rect x="602" y="220" width="268" height="104" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="616" y="232" width="118" height="20" rx="4" fill="#1d4ed8"/>
+  <text x="675" y="246" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">POSTMORTEM LOOP</text>
+  <text x="616" y="274" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#1e3a8a">Blameless RCA</text>
+  <text x="616" y="292" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">Trigger: P1/P2 or budget &lt; 25%</text>
+  <text x="616" y="309" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#1d4ed8">Freeze features → fix reliability items</text>
+
+  <!-- Connectors -->
+  <line x1="298" y1="272" x2="314" y2="272" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="584" y1="272" x2="600" y2="272" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- SLI Summary bar -->
+  <rect x="30" y="340" width="840" height="46" rx="7" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>
+  <text x="46" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#166534">EVENTFLOW SLIs:</text>
+  <text x="160" y="360" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#0f172a">Availability ≥ 99.9% (non-5xx)  ·  Checkout p95 ≤ 500ms  ·  QR ticket ready ≤ 10s (99.5%)</text>
+  <text x="46" y="376" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#475569">DATA INTEGRITY INVARIANT: 0 double-booked seats under concurrent load (verified by k6 + PostgreSQL UNIQUE constraint)</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="30" y="400" width="840" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="450" y="421" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#78350f">KEY TAKEAWAY: Error budgets align developers and SREs around data instead of opinions on release risk.</text>
+</svg>

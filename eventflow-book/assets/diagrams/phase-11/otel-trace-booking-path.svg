@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="OpenTelemetry Distributed Trace Waterfall for EventFlow Ticket Booking Path">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="460" fill="#fffdf7"/>
+  <rect x="12" y="12" width="876" height="436" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Badge -->
+  <rect x="30" y="26" width="246" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="153" y="43" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">PHASE 11 • DISTRIBUTED TRACING</text>
+
+  <rect x="614" y="26" width="256" height="26" rx="13" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.4"/>
+  <text x="742" y="43" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#581c87">traceparent: 00-4bf92f35...b7ad-01</text>
+
+  <text x="30" y="76" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">End-to-End Trace: POST /api/bookings</text>
+  <text x="30" y="96" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">W3C trace context propagates synchronously across HTTP/SQL/Redis and asynchronously through ticket:jobs.</text>
+
+  <!-- Waterfall header -->
+  <rect x="30" y="114" width="840" height="28" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.4"/>
+  <text x="46" y="132" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">SERVICE / SPAN OPERATION</text>
+  <text x="350" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">0 ms</text>
+  <text x="468" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">100 ms</text>
+  <text x="588" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">200 ms</text>
+  <text x="708" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">300 ms</text>
+  <text x="822" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#475569">400 ms</text>
+
+  <!-- Timeline panel -->
+  <rect x="30" y="146" width="840" height="190" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Grid lines -->
+  <line x1="354" y1="146" x2="354" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="478" y1="146" x2="478" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="602" y1="146" x2="602" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="726" y1="146" x2="726" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="850" y1="146" x2="850" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Span 1: Ingress -->
+  <text x="44" y="172" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">alb-ingress → booking-api</text>
+  <rect x="354" y="159" width="210" height="18" rx="4" fill="#1e3a8a"/>
+  <text x="572" y="172" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#1e3a8a">170 ms (HTTP 202 Accepted)</text>
+
+  <!-- Span 2: Redis SET NX -->
+  <text x="58" y="202" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">├─ redis :6379 SET seat_lock:* NX</text>
+  <rect x="366" y="189" width="32" height="18" rx="4" fill="#059669"/>
+  <text x="406" y="202" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#065f46">24 ms</text>
+
+  <!-- Span 3: Postgres INSERT -->
+  <text x="58" y="232" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">├─ postgres :5432 INSERT bookings</text>
+  <rect x="402" y="219" width="118" height="18" rx="4" fill="#2563eb"/>
+  <text x="528" y="232" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#1d4ed8">95 ms (ACID tx)</text>
+
+  <!-- Span 4: Redis LPUSH -->
+  <text x="58" y="262" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">└─ redis :6379 LPUSH ticket:jobs</text>
+  <rect x="524" y="249" width="30" height="18" rx="4" fill="#d97706"/>
+  <text x="562" y="262" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#92400e">18 ms (injects traceparent)</text>
+
+  <!-- Async connector arrow -->
+  <path d="M 554 264 L 580 264 L 580 288 L 594 288" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-purple)"/>
+
+  <!-- Span 5: ticket-worker -->
+  <text x="44" y="295" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7e22ce">ticket-worker :5000 (async job)</text>
+  <rect x="596" y="282" width="198" height="18" rx="4" fill="#7e22ce"/>
+  <text x="802" y="295" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#581c87">160 ms</text>
+
+  <!-- Span 6: QR + DB update -->
+  <text x="58" y="324" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">└─ generate_qr_png + UPDATE ready</text>
+  <rect x="612" y="311" width="166" height="18" rx="4" fill="#a855f7"/>
+  <text x="786" y="324" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#581c87">134 ms</text>
+
+  <!-- OTel collector strip -->
+  <rect x="30" y="348" width="840" height="40" rx="7" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>
+  <text x="46" y="372" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#166534">SDK (Node 20 / Py 3.12)  ──OTLP :4317──▶  otel-collector (batch + tail-sample)  ──▶  Tempo  ──▶  Grafana TraceView</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="30" y="400" width="840" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="450" y="421" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#78350f">KEY TAKEAWAY: Inject W3C traceparent into Redis ticket:jobs payloads so async Python spans stay joined to HTTP requests.</text>
+</svg>

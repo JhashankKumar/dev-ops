@@ -1,0 +1,26 @@
+# Compiled PDF outputs (built locally or in GitHub Actions)
+dist/*.pdf
+dist/*.html
+!dist/.gitkeep
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Terraform / local secrets (never commit)
+*.tfstate
+*.tfstate.*
+.terraform/
+.env
+.env.local
+*.pem
+*.key

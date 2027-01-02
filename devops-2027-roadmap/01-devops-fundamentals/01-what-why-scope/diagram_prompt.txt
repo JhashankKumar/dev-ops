@@ -1,0 +1,32 @@
+# Diagram Prompt: What, Why, and Scope
+
+An educational technical whiteboard sketch infographic titled "What, Why, and Scope".
+
+Overall Layout:
+- Top center: prominent bold hand-lettered sketchy ink title
+- Conversational subtitle: "Understand the concept, then see the flow"
+- Three widely spaced loose hand-sketched dashed panel boxes
+- Clean white background, natural margin padding, sparse pastel marker accents
+- Slightly imperfect hand-drawn lines, ample negative space
+
+Panel 1: Beginner Mental Model
+- Draw two teams throwing work over a wall, then one collaboration loop, then a self-service portal.
+- Add a sketched actor, system boundary, input, and output
+- Bottom caption: "Start with what moves and which state changes"
+
+Panel 2: Beginner-to-Intermediate Sequence
+- Show the delivery or operating sequence with small boxes and curved arrows
+- Annotate each arrow with a tiny action label such as "send", "check", "store", "deploy", or "recover"
+- Bottom caption: "Automation turns a one-time action into a repeatable system"
+
+Panel 3: Advanced Production View
+- Add security, observability, failure, rollback, cost, or ownership controls
+- Show one alert or recovery loop
+- Bottom caption: "Production success means safer changes and measurable recovery"
+
+Style:
+- Casual architectural hand-lettering
+- Authentic loose hand-drawn felt-tip and fine-liner ink
+- Soft lavender, mint green, sky blue, and warm amber accents
+- Slightly imperfect wavy borders and organic curved arrows
+- Fully legible labels, no gradients, no stock vector art, no dense text blocks

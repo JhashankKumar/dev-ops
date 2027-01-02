@@ -1,0 +1,122 @@
+name: TicketFlow CI and ECR publish
+
+on:
+  pull_request:
+    paths:
+      - "dev-ops-book/**"
+      - ".github/workflows/ticketflow-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "dev-ops-book/**"
+      - ".github/workflows/ticketflow-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+
+      - name: Verify playbook
+        run: dev-ops-book/scripts/verify_book.sh
+
+      - name: Run focused unit tests
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for tests_dir in dev-ops-book/phases/*/tests; do
+            [[ -d "$tests_dir" ]] || continue
+            phase_dir="${tests_dir%/tests}"
+            (
+              cd "$phase_dir"
+              PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+            )
+          done
+
+      - name: Build immutable candidate image
+        run: |
+          docker build \
+            --tag "ticketflow/service:${GITHUB_SHA}" \
+            --file dev-ops-book/phases/phase-04-docker-containerization/Dockerfile \
+            dev-ops-book/phases/phase-04-docker-containerization
+
+      - name: Scan source and infrastructure
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE/dev-ops-book:/src:ro" \
+            aquasec/trivy:0.58.1 \
+            fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
+            --exit-code 1 /src
+
+      - name: Scan candidate image
+        run: |
+          docker run --rm \
+            --volume /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.58.1 \
+            image --scanners vuln,secret --severity HIGH,CRITICAL \
+            --exit-code 1 "ticketflow/service:${GITHUB_SHA}"
+
+      - name: Save verified image
+        run: docker save --output "$RUNNER_TEMP/ticketflow-service.tar" "ticketflow/service:${GITHUB_SHA}"
+
+      - name: Upload verified image
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ticketflow-service-${{ github.sha }}
+          path: ${{ runner.temp }}/ticketflow-service.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-and-scan
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+
+      - name: Download verified image
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ticketflow-service-${{ github.sha }}
+          path: ${{ runner.temp }}
+
+      - name: Load verified image
+        run: docker load --input "$RUNNER_TEMP/ticketflow-service.tar"
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Push immutable image tag to service repositories
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          account_id="$(aws sts get-caller-identity --query Account --output text)"
+          registry="${account_id}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          aws ecr get-login-password --region "$AWS_REGION" |
+            docker login --username AWS --password-stdin "$registry"
+          for service in frontend gateway user event booking payment notification; do
+            repository="${registry}/ticketflow-dev/${service}"
+            docker tag "ticketflow/service:${GITHUB_SHA}" "${repository}:sha-${GITHUB_SHA}"
+            docker push "${repository}:sha-${GITHUB_SHA}"
+          done
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}

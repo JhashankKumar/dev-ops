@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="EventFlow Five-Service Architecture and Strict Port Matrix">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="460" fill="#fffdf7"/>
+  <rect x="12" y="12" width="876" height="436" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Phase badge -->
+  <rect x="30" y="26" width="210" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="135" y="43" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">PHASE 01 • FOUNDATIONS</text>
+
+  <!-- AWS Region lock pill -->
+  <rect x="664" y="26" width="206" height="26" rx="13" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="767" y="43" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#78350f">LOCKED: us-east-1</text>
+
+  <text x="30" y="76" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">EventFlow Architecture &amp; Strict Port Contract</text>
+  <text x="30" y="96" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Only web (/) and booking-api (/api/*) face users. Worker, PostgreSQL, and Redis remain strictly private.</text>
+
+  <!-- Public zone -->
+  <rect x="30" y="114" width="388" height="214" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="44" y="133" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8" fill="#1d4ed8">PUBLIC EDGE BOUNDARY</text>
+
+  <!-- Private zone -->
+  <rect x="442" y="114" width="428" height="214" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="456" y="133" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8" fill="#166534">PRIVATE INTERNAL NETWORK (NO PUBLIC IP)</text>
+
+  <!-- Client -->
+  <rect x="44" y="176" width="84" height="72" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="86" y="203" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Browser</text>
+  <text x="86" y="219" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">HTTPS :443</text>
+  <text x="86" y="234" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#64748b">Users</text>
+
+  <!-- Arrows from browser -->
+  <line x1="128" y1="196" x2="178" y2="174" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="150" y="178" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#1e3a8a">/</text>
+  <line x1="128" y1="228" x2="178" y2="256" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="148" y="256" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#1e3a8a">/api/*</text>
+
+  <!-- web service -->
+  <rect x="182" y="146" width="218" height="72" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="196" y="168" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1e3a8a">web</text>
+  <rect x="336" y="153" width="52" height="20" rx="4" fill="#dbeafe"/>
+  <text x="362" y="167" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1e3a8a">:3000</text>
+  <text x="196" y="188" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">React + Vite + NGINX SPA</text>
+  <text x="196" y="205" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#166534">GET /healthz</text>
+
+  <!-- booking-api service -->
+  <rect x="182" y="236" width="218" height="78" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="196" y="258" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#1e3a8a">booking-api</text>
+  <rect x="336" y="243" width="52" height="20" rx="4" fill="#dbeafe"/>
+  <text x="362" y="257" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1e3a8a">:4000</text>
+  <text x="196" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Node.js 20 REST API</text>
+  <text x="196" y="295" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#166534">/api/healthz · /api/readyz</text>
+
+  <!-- postgres -->
+  <rect x="462" y="146" width="184" height="72" rx="8" fill="#ffffff" stroke="#166534" stroke-width="2"/>
+  <text x="476" y="168" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#166534">postgres</text>
+  <rect x="582" y="153" width="52" height="20" rx="4" fill="#dcfce7"/>
+  <text x="608" y="167" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">:5432</text>
+  <text x="476" y="188" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">PostgreSQL 16 (ACID DB)</text>
+  <text x="476" y="205" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#475569">events · seats · bookings</text>
+
+  <!-- redis -->
+  <rect x="462" y="236" width="184" height="78" rx="8" fill="#ffffff" stroke="#166534" stroke-width="2"/>
+  <text x="476" y="258" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#166534">redis</text>
+  <rect x="582" y="243" width="52" height="20" rx="4" fill="#dcfce7"/>
+  <text x="608" y="257" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">:6379</text>
+  <text x="476" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Redis 7 (Locks + Queue)</text>
+  <text x="476" y="295" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#475569">seat_lock:* · ticket:jobs</text>
+
+  <!-- ticket-worker -->
+  <rect x="676" y="190" width="178" height="82" rx="8" fill="#ffffff" stroke="#166534" stroke-width="2"/>
+  <text x="690" y="213" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#166534">ticket-worker</text>
+  <rect x="790" y="198" width="52" height="20" rx="4" fill="#dcfce7"/>
+  <text x="816" y="212" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">:5000</text>
+  <text x="690" y="234" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Python 3.12 async QR</text>
+  <text x="690" y="251" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#166534">GET /healthz</text>
+  <text x="690" y="264" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#64748b">Ticket generator</text>
+
+  <!-- Connections booking-api -> postgres / redis -->
+  <line x1="400" y1="258" x2="460" y2="190" stroke="#166534" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="400" y1="278" x2="460" y2="278" stroke="#166534" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="430" y="271" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#166534">LPUSH</text>
+
+  <!-- Connections worker <- redis & worker -> postgres -->
+  <line x1="676" y1="248" x2="648" y2="266" stroke="#166534" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="676" y1="214" x2="648" y2="190" stroke="#166534" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Summary matrix strip -->
+  <rect x="30" y="342" width="840" height="48" rx="7" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+  <text x="46" y="362" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">NAMESPACES:</text>
+  <text x="148" y="362" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#0f172a">eventflow-dev  ·  eventflow-staging  ·  eventflow-prod</text>
+  <text x="560" y="362" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">REGION:</text>
+  <text x="616" y="362" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#0f172a">us-east-1 (locked)</text>
+  <text x="46" y="380" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">BOOKING FLOW:</text>
+  <text x="158" y="380" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">1) Lock seat in Redis (TTL)  →  2) Commit order in PostgreSQL  →  3) Enqueue ticket job  →  4) Worker writes QR ticket</text>
+
+  <!-- Key takeaway -->
+  <rect x="30" y="402" width="840" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="450" y="422" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#78350f">KEY TAKEAWAY: Freeze service names, ports, and region in Phase 01 so Docker, Terraform, and EKS never drift.</text>
+</svg>

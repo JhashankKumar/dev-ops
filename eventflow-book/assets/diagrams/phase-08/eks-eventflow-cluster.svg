@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="EventFlow Amazon EKS Cluster Architecture">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas and Border -->
+  <rect x="0" y="0" width="900" height="460" rx="14" fill="#fffdf7"/>
+  <rect x="8" y="8" width="884" height="444" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+
+  <!-- Top-left Pill Badge -->
+  <rect x="26" y="22" width="236" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="144" y="39" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.6">PHASE 08 • EKS CLUSTER</text>
+
+  <!-- Title -->
+  <text x="278" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">EventFlow Amazon EKS Topology (us-east-1)</text>
+
+  <!-- Managed Control Plane Card -->
+  <rect x="26" y="64" width="215" height="318" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="26" y="64" width="215" height="32" rx="10" fill="#1d4ed8"/>
+  <rect x="26" y="84" width="215" height="12" fill="#1d4ed8"/>
+  <text x="133" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">AWS Managed Control Plane</text>
+
+  <rect x="42" y="110" width="183" height="40" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="133" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">kube-apiserver</text>
+  <text x="133" y="143" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#475569">IAM Auth • Audit Logs</text>
+
+  <rect x="42" y="160" width="183" height="40" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="133" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">etcd (Multi-AZ)</text>
+  <text x="133" y="193" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#475569">KMS Envelope Encrypted</text>
+
+  <rect x="42" y="210" width="183" height="40" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="133" y="228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">kube-scheduler</text>
+  <text x="133" y="243" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#475569">AZ Topology Spread</text>
+
+  <rect x="42" y="260" width="183" height="40" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="133" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">controller-manager</text>
+  <text x="133" y="293" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#475569">Reconciles Desired State</text>
+
+  <rect x="42" y="314" width="183" height="54" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="133" y="332" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e3a8a">kubectl + OIDC Provider</text>
+  <text x="133" y="347" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#1e40af">update-kubeconfig</text>
+  <text x="133" y="360" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#1e40af">--region us-east-1</text>
+
+  <!-- Data Plane Container -->
+  <rect x="274" y="64" width="420" height="318" rx="10" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/>
+  <rect x="274" y="64" width="420" height="32" rx="10" fill="#0f766e"/>
+  <rect x="274" y="84" width="420" height="12" fill="#0f766e"/>
+  <text x="484" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Private Subnets — Managed Node Group (Multi-AZ)</text>
+
+  <!-- Namespaces Strip -->
+  <rect x="290" y="106" width="122" height="26" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="351" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#0369a1">eventflow-dev</text>
+
+  <rect x="423" y="106" width="126" height="26" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="486" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#854d0e">eventflow-staging</text>
+
+  <rect x="560" y="106" width="118" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="619" y="123" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#166534">eventflow-prod</text>
+
+  <!-- Namespace Box for Workload Pods -->
+  <rect x="290" y="142" width="388" height="162" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="302" y="159" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#166534">Workload Pods (ClusterIP Services • Non-Root • Probes Enabled)</text>
+
+  <!-- web pod -->
+  <rect x="302" y="170" width="112" height="72" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="358" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">web</text>
+  <text x="358" y="205" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#1e40af">:3000 • NGINX</text>
+  <text x="358" y="219" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">GET /healthz</text>
+  <text x="358" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#0f766e">HPA: 2–6 pods</text>
+
+  <!-- booking-api pod -->
+  <rect x="428" y="170" width="116" height="72" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="486" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">booking-api</text>
+  <text x="486" y="205" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#1e40af">:4000 • Node 20</text>
+  <text x="486" y="219" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">/api/readyz</text>
+  <text x="486" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#0f766e">HPA: 2–10 pods</text>
+
+  <!-- ticket-worker pod -->
+  <rect x="558" y="170" width="108" height="72" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="612" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#166534">ticket-worker</text>
+  <text x="612" y="205" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#15803d">:5000 • Py 3.12</text>
+  <text x="612" y="219" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">QR generator</text>
+  <text x="612" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Private only</text>
+
+  <!-- Node Add-ons Row inside Namespace box -->
+  <rect x="302" y="254" width="364" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="484" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Cluster Add-ons: CoreDNS • kube-proxy • VPC CNI • EBS CSI (gp3) • ESO</text>
+  <text x="484" y="285" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#64748b">PDB minAvailable: 1 • topologySpreadConstraints across AZ a/b</text>
+
+  <!-- Dev StatefulSets Footer -->
+  <rect x="290" y="314" width="188" height="54" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="384" y="332" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9a3412">Dev StatefulSets + gp3 PVC</text>
+  <text x="384" y="347" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#7c2d12">postgres :5432 • redis :6379</text>
+  <text x="384" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#9a3412">ticket:jobs queue (dev only)</text>
+
+  <rect x="490" y="314" width="188" height="54" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="584" y="332" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#115e59">Prod Managed Data Tier</text>
+  <text x="584" y="347" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#0f766e">RDS PG 16 :5432 (private)</text>
+  <text x="584" y="360" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#0f766e">ElastiCache Redis 7 :6379</text>
+
+  <!-- Right Column: AWS Backing Services -->
+  <rect x="720" y="64" width="154" height="318" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+  <rect x="720" y="64" width="154" height="32" rx="10" fill="#334155"/>
+  <rect x="720" y="84" width="154" height="12" fill="#334155"/>
+  <text x="797" y="85" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">AWS Services</text>
+
+  <rect x="734" y="110" width="126" height="54" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="797" y="131" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Amazon ECR</text>
+  <text x="797" y="147" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">Immutable SHA tags</text>
+  <text x="797" y="158" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#64748b">us-east-1</text>
+
+  <rect x="734" y="178" width="126" height="54" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="797" y="199" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Secrets Manager</text>
+  <text x="797" y="215" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">eventflow/&lt;env&gt;/app</text>
+  <text x="797" y="226" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748b">Synced via ESO+IRSA</text>
+
+  <rect x="734" y="246" width="126" height="54" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="797" y="267" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">IAM OIDC + STS</text>
+  <text x="797" y="283" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">AssumeRoleWith</text>
+  <text x="797" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">WebIdentity</text>
+
+  <rect x="734" y="314" width="126" height="54" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="797" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Amazon EBS (gp3)</text>
+  <text x="797" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#475569">3000 IOPS default</text>
+  <text x="797" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748b">Encrypted PVCs</text>
+
+  <!-- Directional Arrows -->
+  <line x1="241" y1="130" x2="274" y2="130" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="257" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#1e3a8a">TLS</text>
+
+  <line x1="414" y1="206" x2="428" y2="206" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="544" y1="206" x2="558" y2="206" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <line x1="694" y1="137" x2="734" y2="137" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <line x1="694" y1="205" x2="734" y2="205" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <line x1="694" y1="273" x2="734" y2="273" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <line x1="694" y1="341" x2="734" y2="341" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+
+  <!-- Bottom Amber Takeaway Banner -->
+  <rect x="26" y="398" width="848" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="450" y="423" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350f">KEY TAKEAWAY: Control plane stays AWS-managed across AZs; EventFlow workloads run in private subnets with namespace isolation &amp; least-privilege IRSA.</text>
+</svg>
