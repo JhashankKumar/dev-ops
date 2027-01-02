@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="Ansible Agentless Push Architecture in us-east-1">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="460" fill="#fffdf7"/>
+  <rect x="12" y="12" width="876" height="436" rx="12" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Phase badge -->
+  <rect x="30" y="26" width="228" height="26" rx="13" fill="#1e3a8a"/>
+  <text x="144" y="43" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#ffffff">PHASE 07 • ANSIBLE PUSH</text>
+
+  <rect x="646" y="26" width="224" height="26" rx="13" fill="#dcfce7" stroke="#166534" stroke-width="1.4"/>
+  <text x="758" y="43" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">AGENTLESS · us-east-1</text>
+
+  <text x="30" y="75" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#0f172a">Ansible Push Architecture &amp; Dynamic Inventory</text>
+  <text x="30" y="94" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Zero background agents on managed nodes. Ansible discovers tagged EC2 hosts in us-east-1 and pushes roles over SSH or SSM.</text>
+
+  <!-- Control Node Box -->
+  <rect x="36" y="128" width="246" height="242" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="159" y="150" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">CONTROL NODE (CI / OPS)</text>
+
+  <rect x="54" y="164" width="210" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="159" y="183" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">inventories/dev/aws_ec2.yml</text>
+  <text x="159" y="198" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">tag:Project=eventflow · us-east-1</text>
+
+  <rect x="54" y="218" width="210" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="159" y="237" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">playbooks/bastion.yml</text>
+  <text x="159" y="252" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">targets: role_bastion</text>
+
+  <rect x="54" y="272" width="210" height="44" rx="6" fill="#ffffff" stroke="#166534" stroke-width="1.4"/>
+  <text x="159" y="291" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">Roles (Idempotent)</text>
+  <text x="159" y="306" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">ssh_hardening · env · bastion_tools</text>
+
+  <rect x="54" y="326" width="210" height="30" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="159" y="345" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#78350f">ansible.cfg (pipelining=True)</text>
+
+  <!-- Transport Middle Column -->
+  <rect x="332" y="168" width="174" height="162" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="419" y="191" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a">SECURE TRANSPORT</text>
+
+  <rect x="348" y="206" width="142" height="50" rx="6" fill="#dbeafe"/>
+  <text x="419" y="226" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1e3a8a">SSH (Ed25519 Key)</text>
+  <text x="419" y="242" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#334155">TCP :22 · HostKeyCheck=True</text>
+
+  <rect x="348" y="266" width="142" height="50" rx="6" fill="#dcfce7"/>
+  <text x="419" y="286" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#166534">OR AWS SSM Tunnel</text>
+  <text x="419" y="302" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" fill="#334155">ZERO open inbound ports</text>
+
+  <!-- Managed Hosts Column -->
+  <rect x="556" y="128" width="310" height="242" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+  <text x="711" y="150" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#166534">MANAGED HOSTS (VPC 10.0.0.0/16)</text>
+
+  <rect x="576" y="166" width="270" height="90" rx="8" fill="#ffffff" stroke="#166534" stroke-width="1.6"/>
+  <text x="592" y="187" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">eventflow-dev-bastion</text>
+  <text x="592" y="205" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">• PermitRootLogin no · PasswordAuth no</text>
+  <text x="592" y="221" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">• fail2ban active · sshd validated</text>
+  <text x="592" y="237" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#166534">psql 16 · redis-cli · kubectl · helm · jq</text>
+
+  <rect x="576" y="268" width="270" height="86" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="592" y="289" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1e3a8a">Private Target Access</text>
+  <text x="592" y="308" font-family="JetBrains Mono, Consolas, monospace" font-size="9.3" fill="#334155">RDS PostgreSQL 16  (:5432 TLS)</text>
+  <text x="592" y="324" font-family="JetBrains Mono, Consolas, monospace" font-size="9.3" fill="#334155">ElastiCache Redis 7 (:6379 TLS)</text>
+  <text x="592" y="340" font-family="JetBrains Mono, Consolas, monospace" font-size="9.3" fill="#166534">EKS Cluster (dev/staging/prod)</text>
+
+  <!-- Arrows -->
+  <line x1="282" y1="249" x2="330" y2="249" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="506" y1="226" x2="574" y2="210" stroke="#166534" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="506" y1="286" x2="574" y2="240" stroke="#166534" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="711" y1="256" x2="711" y2="266" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Key takeaway -->
+  <rect x="30" y="402" width="840" height="32" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="450" y="422" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#78350f">KEY TAKEAWAY: Discover EC2 hosts by tag in us-east-1 and prefer SSM tunneling so port 22 stays closed.</text>
+</svg>
