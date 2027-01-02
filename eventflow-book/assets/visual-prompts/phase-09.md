@@ -1,0 +1,20 @@
+# Phase 09 Visual Prompts — Ingress, Domain + HTTPS
+
+Five ruled-notebook editorial illustration prompts for **Phase 09: Ingress, Domain + HTTPS** in the *EventFlow DevOps Engineering Visual Playbook*. Style: warm cream ruled notebook paper (`#fffdf7`), crisp navy ink outlines (`#1e3a8a`), teal, blue, gold, and green highlighter accents, clean technical hand-drawn diagram aesthetic.
+
+---
+
+### Prompt 9.1 — AWS Load Balancer Controller vs. NGINX Ingress Matrix
+> Hand-drawn visual comparison sheet on warm cream ruled notebook paper (`#fffdf7`) with navy pen borders. Title pill: "PHASE 09 • INGRESS CHOICE". Show two side-by-side architecture mini-diagrams: on the left, **AWS Load Balancer Controller** provisioning an AWS Application Load Balancer in public subnets routing directly via `target-type: ip` to EKS pod IPs; on the right, **NGINX Ingress Controller** running as a Deployment behind an NLB forwarding traffic internally. Below both, draw a neat 4-row notebook table comparing Cost, AWS Integration (WAF/ACM), Rewrites/Header Control, and Best Fit for EventFlow. Bottom amber note: "Pick AWS LBC for native AWS/WAF/ALB; NGINX for multi-cloud or deep Lua/rewrite rules."
+
+### Prompt 9.2 — Path-Based Ingress Routing for `web` and `booking-api`
+> Crisp technical notebook diagram on cream ruled paper (`#fffdf7`) with navy borders and teal accents. From left to right: User browser (`https://eventflow.example.com`) → Public-subnet AWS ALB (`:443` TLS termination) → two neatly diverging path arrows inside `eventflow-prod`: arrow labeled `/api/*` (Priority 1) pointing to `booking-api :4000` (health check `/api/readyz`), and arrow labeled `/` (Priority 2) pointing to `web :3000` (health check `/healthz`). On the far right inside a dashed grey box labeled "PRIVATE — NO INGRESS", draw `ticket-worker :5000`, `postgres :5432`, and `redis :6379` with small padlock icons. Bottom amber takeaway banner: "Put `/api` before `/` and never expose internal services on Ingress."
+
+### Prompt 9.3 — Route 53 Hosted Zone, Alias Records & ExternalDNS
+> Clean editorial sketchnote on warm cream ruled paper (`#fffdf7`), navy outlines, gold/yellow Route 53 accents. Illustrate the DNS resolution and automation flow: developer deploys an `Ingress` annotated with `eventflow.example.com` → `ExternalDNS` controller pod (using IRSA role) watches Kubernetes Ingress hostnames → calls AWS Route 53 API to upsert `Alias A / AAAA` records pointing to the ALB dualstack DNS name (no CNAME apex limitation!). Include a small inset magnifying glass showing `dig +short eventflow.example.com` returning ALB IPs. Bottom amber bar: "Use Alias records at zone apex; scope ExternalDNS IAM to one Hosted Zone ID."
+
+### Prompt 9.4 — cert-manager Let's Encrypt ACME Lifecycle
+> Hand-drawn circular lifecycle diagram on cream ruled notebook paper (`#fffdf7`) with navy outlines, purple/yellow/green highlighter washes. Trace five numbered boxes in sequence: (1) `Certificate` CRD → (2) ACME `Order` sent to Let's Encrypt → (3) `DNS-01 Challenge` creating `_acme-challenge` TXT record in Route 53 via IRSA → (4) Kubernetes TLS Secret `eventflow-tls` (`tls.crt` + `tls.key`, 90-day validity) → (5) Live HTTPS on Ingress/Gateway. Draw a dashed amber return arrow curving back from Step 4 to Step 1 labeled "Auto-renews at day 60". Add a small warning stamp: "Always test with letsencrypt-staging first!"
+
+### Prompt 9.5 — HTTPS Redirect & Defense-in-Depth Security Headers
+> Field-manual security diagram on warm cream ruled notebook paper (`#fffdf7`), navy ink, green shield icons, amber/red callouts. Show an HTTP `:80` request hitting the ALB and immediately bouncing back with a crisp `301 Moved Permanently → https://` arrow, followed by a locked HTTPS `:443` request flowing through the NGINX `web :3000` container picking up four stamped security header badges: `Strict-Transport-Security (HSTS)`, `Content-Security-Policy (CSP)`, `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff`. Include a terminal-box doodle at bottom right showing `curl -sI https://eventflow.example.com`. Bottom amber note: "Verify both protocol downgrade protection and headers in CI."
