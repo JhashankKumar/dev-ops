@@ -1,0 +1,48 @@
+name: Build EventFlow Playbook PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "eventflow-book/book/**"
+      - "eventflow-book/assets/**"
+      - "eventflow-book/styles/**"
+      - "eventflow-book/scripts/**"
+      - ".github/workflows/build-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: eventflow-book
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Pandoc and WeasyPrint
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pandoc weasyprint python3
+
+      - name: Verify book integrity
+        run: ./scripts/verify_book.sh
+
+      - name: Build standard field-manual PDF
+        run: ./scripts/build_pdf.sh
+
+      - name: Build notebook-themed PDF
+        run: ./scripts/build_pdf.sh --theme notebook
+
+      - name: Upload compiled PDF artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eventflow-devops-playbook-pdfs
+          path: |
+            eventflow-book/dist/devops-playbook.pdf
+            eventflow-book/dist/devops-playbook-notebook.pdf
